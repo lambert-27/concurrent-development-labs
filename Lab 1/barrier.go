@@ -1,4 +1,3 @@
-
 //Barrier.go Template Code
 //Copyright (C) 2024 Dr. Joseph Kehoe
 
@@ -15,13 +14,11 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-
 //--------------------------------------------
 // Author: Joseph Kehoe (Joseph.Kehoe@setu.ie)
 // Created on 30/9/2024
-// Modified by:
-// Issues:
-// The barrier is not implemented!
+// Modified by: Mark Lambert C00192497 (c00192497@setu.ie)
+// Issues: N/A
 //--------------------------------------------
 
 package main
@@ -31,23 +28,48 @@ import (
 	"fmt"
 	"sync"
 	"time"
+
 	"golang.org/x/sync/semaphore"
 )
 
+var countLock sync.Mutex
+
+// crucial!!!! must be a buffered channel so the final routine
+// can send the signal without needing a receiver immediately,
+// and reading the signal to back to begin the chain
+var barrier = make(chan struct{}, 1)
+var count = 0
 
 // Place a barrier in this function --use Mutex's and Semaphores
 func doStuff(goNum int, wg *sync.WaitGroup) bool {
 	time.Sleep(time.Second)
-	fmt.Println("Part A",goNum)
+	fmt.Println("Part A", goNum)
 	//we wait here until everyone has completed part A
-	fmt.Println("PartB",goNum)
+
+	// lock count then increment and unlock when done
+	countLock.Lock()
+	count++
+	countLock.Unlock()
+
+	if count == 10 {
+		// when final routine arrives, send signal that barrier is open
+		barrier <- struct{}{}
+	}
+
+	// wait until barrier is open, when barrier does open, the final routine
+	// reads that it sent the signal, which gets sent to the next routine, beginning the chain
+	<-barrier
+	// remaining routines send signal
+	barrier <- struct{}{}
+
+	fmt.Println("Part B", goNum)
+
 	wg.Done()
 	return true
 }
 
-
 func main() {
-	totalRoutines:=10
+	totalRoutines := 10
 	var wg sync.WaitGroup
 	wg.Add(totalRoutines)
 	//we will need some of these
@@ -56,11 +78,11 @@ func main() {
 	sem := semaphore.NewWeighted(int64(totalRoutines))
 	theLock.Lock()
 	sem.Acquire(ctx, 1)
-	for i := range totalRoutines {//create the go Routines here
+	for i := range totalRoutines { //create the go Routines here
 		go doStuff(i, &wg)
 	}
 	sem.Release(1)
 	theLock.Unlock()
-	
+
 	wg.Wait() //wait for everyone to finish before exiting
 }
