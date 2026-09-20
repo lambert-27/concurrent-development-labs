@@ -43,6 +43,10 @@ func main() {
 	wg.Add(threadCount)
 	for N := range threadCount {
 		go WorkWithRendezvous(&wg, N)
+		// noticed this forced routine creation to happen one at a time,
+		// since spawning the next routine has to wait for the previous one's
+		// aArrived signal
+		//<-aArrived
 	}
 
 	// All a's wait for b
