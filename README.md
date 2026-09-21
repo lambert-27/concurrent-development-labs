@@ -1,11 +1,14 @@
 # **Concurrent Development - Year 4**
-**Lab Repository**
+## Lab Repository
 *By Mark Lambert - C00192497*
 
 ---
 
 ## Description
 Repository containing Labs for Fourth Year Concurrent Development module
+- **Setup-Lab** - Contains work done in-lab & additional work in **Go Concurrency Essentials** on blackboard
+- **Lab 1** - Contains the **Simple Barrier** and **Rendezvous** implementations
+
 ## Author
 
 **Mark Lambert C00192497**
