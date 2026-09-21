@@ -15,10 +15,9 @@ import (
 // 18/09/2026
 // -------------------------------------------
 // Global variables shared between functions --A BAD IDEA
-var aArrived = make(chan struct{})
-var bArrived = make(chan struct{})
 
-func WorkWithRendezvous(wg *sync.WaitGroup, Num int) bool {
+// Updated method signature so that there is no longer any global variables, instead use pointers
+func WorkWithRendezvous(wg *sync.WaitGroup, Num int, aArrived chan struct{}, bArrived chan struct{}) bool {
 	var X time.Duration
 	X = time.Duration(rand.IntN(5))
 
@@ -39,10 +38,13 @@ func WorkWithRendezvous(wg *sync.WaitGroup, Num int) bool {
 func main() {
 	var wg sync.WaitGroup
 	threadCount := 5
+	var aArrived = make(chan struct{})
+	var bArrived = make(chan struct{})
 
 	wg.Add(threadCount)
 	for N := range threadCount {
-		go WorkWithRendezvous(&wg, N)
+		// pass in the two semaphores to the function (pointers!)
+		go WorkWithRendezvous(&wg, N, aArrived, bArrived)
 		// noticed this forced routine creation to happen one at a time,
 		// since spawning the next routine has to wait for the previous one's
 		// aArrived signal

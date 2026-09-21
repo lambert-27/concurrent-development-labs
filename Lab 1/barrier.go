@@ -19,6 +19,7 @@
 // Created on 30/9/2024
 // Modified by: Mark Lambert C00192497 (c00192497@setu.ie)
 // Issues: N/A
+// Students Assisted: Amelia Hamulewicz, Dorian Nowacki
 //--------------------------------------------
 
 package main
@@ -32,8 +33,6 @@ import (
 	"golang.org/x/sync/semaphore"
 )
 
-var countLock sync.Mutex
-
 // crucial!!!! must be a buffered channel so the final routine
 // can send the signal without needing a receiver immediately,
 // and reading the signal to back to begin the chain
@@ -41,7 +40,7 @@ var barrier = make(chan struct{}, 1)
 var count = 0
 
 // Place a barrier in this function --use Mutex's and Semaphores
-func doStuff(goNum int, wg *sync.WaitGroup) bool {
+func doStuff(goNum int, wg *sync.WaitGroup, countLock *sync.Mutex) bool {
 	time.Sleep(time.Second)
 	fmt.Println("Part A", goNum)
 	//we wait here until everyone has completed part A
@@ -49,13 +48,12 @@ func doStuff(goNum int, wg *sync.WaitGroup) bool {
 	// lock count then increment and unlock when done
 	countLock.Lock()
 	count++
-	countLock.Unlock()
 
 	if count == 10 {
 		// when final routine arrives, send signal that barrier is open
 		barrier <- struct{}{}
 	}
-
+	countLock.Unlock()
 	// wait until barrier is open, when barrier does open, the final routine
 	// reads that it sent the signal, which gets sent to the next routine, beginning the chain
 	<-barrier
@@ -71,15 +69,19 @@ func doStuff(goNum int, wg *sync.WaitGroup) bool {
 func main() {
 	totalRoutines := 10
 	var wg sync.WaitGroup
+	var countLock sync.Mutex
+
 	wg.Add(totalRoutines)
 	//we will need some of these
+	// Helped Amelia w/ understanding this concept and why context is here
 	ctx := context.TODO()
 	var theLock sync.Mutex
 	sem := semaphore.NewWeighted(int64(totalRoutines))
 	theLock.Lock()
 	sem.Acquire(ctx, 1)
 	for i := range totalRoutines { //create the go Routines here
-		go doStuff(i, &wg)
+		// pass in address of the mutex
+		go doStuff(i, &wg, &countLock)
 	}
 	sem.Release(1)
 	theLock.Unlock()
