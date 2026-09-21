@@ -13,6 +13,7 @@ import (
 // Modified by: Mark Lambert C00192497
 // c00192497@setu.ie
 // 18/09/2026
+// Students Assisted: Amelia Hamulewicz, Dorian Nowacki, Adam Noonan, Ariel Fajimiyo
 // -------------------------------------------
 // Global variables shared between functions --A BAD IDEA
 
@@ -55,7 +56,6 @@ func main() {
 	for range threadCount {
 		<-aArrived
 	}
-
 	// Signal all bArrived for a
 	for range threadCount {
 		bArrived <- struct{}{}

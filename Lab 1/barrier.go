@@ -51,12 +51,12 @@ func doStuff(goNum int, wg *sync.WaitGroup, countLock *sync.Mutex) bool {
 
 	if count == 10 {
 		// when final routine arrives, send signal that barrier is open
-		barrier <- struct{}{}
+		barrier <- struct{}{} //signal
 	}
 	countLock.Unlock()
 	// wait until barrier is open, when barrier does open, the final routine
 	// reads that it sent the signal, which gets sent to the next routine, beginning the chain
-	<-barrier
+	<-barrier //wait
 	// remaining routines send signal
 	barrier <- struct{}{}
 
