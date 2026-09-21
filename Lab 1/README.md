@@ -31,14 +31,11 @@ that all *Part A* prints happen before any *Part B*.
    cd "Concurrent-Dev/Lab 1"
    ```
 
-3. **Run all of the files in the directory using:**
-   ```bash
-   go run . 
-   ```
-   **Or run each file individually using**
+3. **Or run each file individually using**
    ```bash
    go run file_name.go
-   ``` 
+   ```
+   where ```file_name.go``` is ```rendezvous.go``` or ```barrier.go```
 ---
 
 ## Author
