@@ -13,7 +13,7 @@ import (
 // Modified by: Mark Lambert C00192497
 // c00192497@setu.ie
 // 18/09/2026
-// Students Assisted: Amelia Hamulewicz, Dorian Nowacki, Adam Noonan, Ariel Fajimiyo
+// Students Assisted: Amelia Hamulewicz, Dorian Nowacki, Adam Noonan
 // -------------------------------------------
 // Global variables shared between functions --A BAD IDEA
 
