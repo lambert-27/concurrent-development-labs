@@ -33,10 +33,7 @@ import (
 	"golang.org/x/sync/semaphore"
 )
 
-// crucial!!!! must be a buffered channel so the final routine
-// can send the signal without needing a receiver immediately,
-// and reading the signal to back to begin the chain
-var barrier = make(chan struct{}, 1)
+var barrier = make(chan struct{})
 var count = 0
 
 // Place a barrier in this function --use Mutex's and Semaphores
@@ -48,10 +45,11 @@ func doStuff(goNum int, wg *sync.WaitGroup, countLock *sync.Mutex) bool {
 	// lock count then increment and unlock when done
 	countLock.Lock()
 	count++
-	fmt.Println(count)
+
+	// last a routine releases
 	if count == 10 {
 		countLock.Unlock()
-		<-barrier //release
+		<-barrier
 	} else {
 		countLock.Unlock()
 		barrier <- struct{}{}
@@ -59,10 +57,17 @@ func doStuff(goNum int, wg *sync.WaitGroup, countLock *sync.Mutex) bool {
 	}
 	countLock.Lock()
 	count--
+	//check if last B routine
 	if count == 0 {
+		countLock.Unlock()
 		barrier <- struct{}{}
+	} else {
+		//ADDED ELSE block for the b's to send and release
+		//until decremented to last go routine
+		countLock.Unlock()
+		barrier <- struct{}{}
+		<-barrier
 	}
-	countLock.Unlock()
 	fmt.Println("Part B", goNum)
 
 	wg.Done()
