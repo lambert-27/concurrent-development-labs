@@ -9,13 +9,14 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
 * **GoLang** installed on your system
 
 ## About
-* ```barrier.go``` implements a barrier for 10 goroutines by using a **mutex** to lock 
-the shared ```count ``` variable when incrementing. A **channel** is used as a binary semaphore
-ensuring that all 10 *Part A* print lines happen before any *Part B* prints
-* ```rendezvous.go``` implements a rendezvous on 5 threads. Each goroutine executes
-*Part A* then sends a signal on a shared channel, waits for the release signal,
-and prints *Part B*. All 5 signals are collected in  ```main``` before being released, ensuring
-that all *Part A* prints happen before any *Part B*.
+* ```barrier.go``` implements a barrier for 10 goroutines by using a **mutex** to lock
+  the shared ```count``` variable when incrementing/decrementing, and an **unbuffered channel**
+  for the handshake signal, ensuring that all 10 *Part A* prints happen before any *Part B* prints,
+  and all 10 *Part B* prints happen before goroutines exit.
+* ```rendezvous.go``` implements a rendezvous. Each goroutine executes
+  *Part A*, then exchanges signals directly with the other goroutine using two buffered
+  channels (one goroutine sends on ```aArrived``` and waits on ```bArrived```, the other does
+  the reverse), ensuring both *Part A* prints happen before either *Part B* print.
 
 ## Dependencies
 * This project uses ```golang.org/x/sync``` in ```barrier.go```
