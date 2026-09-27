@@ -6,8 +6,8 @@
 
 ## Description
 Repository containing Labs for Fourth Year Concurrent Development module
-- **Setup-Lab** - Contains work done in-lab & additional work in **Go Concurrency Essentials** on blackboard
-- **Lab 1** - Contains the **Simple Barrier** and **Rendezvous** implementations
+- **Setup-Lab** - Contains initial work done in-lab & additional work in **Go Concurrency Essentials** on blackboard
+- **1. Barrier Lab** - Contains the **Simple Barrier** and **Rendezvous** implementations
 
 ## Author
 
