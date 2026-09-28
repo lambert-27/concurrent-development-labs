@@ -11,7 +11,7 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
 ## About
 * ```barrier.go``` implements a barrier for 10 goroutines by using a **mutex** to lock
   the shared ```count``` variable when incrementing/decrementing, and an **unbuffered channel**
-  for the handshake signal, ensuring that all 10 *Part A* prints happen before any *Part B* prints,
+  for the signal, ensuring that all 10 *Part A* prints happen before any *Part B* prints,
   and all 10 *Part B* prints happen before goroutines exit.
 * ```rendezvous.go``` implements a rendezvous. Each goroutine executes
   *Part A*, then exchanges signals directly with the other goroutine using two buffered
@@ -29,7 +29,7 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
 
 2. **Enter the Lab 1 directory:**
    ```bash
-   cd "Concurrent-Dev/Lab 1"
+   cd "Concurrent-Dev/1. Barrier Lab"
    ```
 
 3. **Or run each file individually using**

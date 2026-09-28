@@ -1,0 +1,41 @@
+# Concurrent Development - Year 4
+## Lab 1
+*By Mark Lambert - C00192497*
+
+---
+## Licence
+Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in root directory of repo.
+## Prerequisites
+* **GoLang** installed on your system
+
+## About
+* ```barrier.go``` implements a reusable barrier for 10 goroutines by using an **atomic** integer in place of a mutex to lock
+  the shared ```count``` variable when incrementing/decrementing, and an **unbuffered channel**
+  for the signal, ensuring that all 10 *Part A* prints happen before any *Part B* prints,
+  and all 10 *Part B* prints happen before goroutines exit.
+
+## Dependencies
+* This project uses ```golang.org/x/sync``` in ```reusable_barrier.go```
+
+## How to Run
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/lambert-27/Concurrent-Dev.git
+   ```
+
+2. **Enter the Lab 1 directory:**
+   ```bash
+   cd "Concurrent-Dev/2. Reusable Barrier Lab"
+   ```
+
+3. **Or run each file individually using**
+   ```bash
+   go run file_name.go
+   ```
+   where ```file_name.go``` is ```reusable_barrier.go```
+---
+
+## Author
+**Mark Lambert - C00192497**
+* **Email:** [marklambert123@gmail.com](mailto:marklambert123@gmail.com)
+* **College Email:** [c00192497@setu.ie](mailto:c00192497@setu.ie)

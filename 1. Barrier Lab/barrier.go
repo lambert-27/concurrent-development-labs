@@ -33,21 +33,18 @@ import (
 	"golang.org/x/sync/semaphore"
 )
 
-var barrier = make(chan struct{})
-var count = 0
-
 // Place a barrier in this function --use Mutex's and Semaphores
-func doStuff(goNum int, wg *sync.WaitGroup, countLock *sync.Mutex) bool {
+func doStuff(goNum int, wg *sync.WaitGroup, countLock *sync.Mutex, count *int, barrier chan struct{}) bool {
 	time.Sleep(time.Second)
 	fmt.Println("Part A", goNum)
 	//we wait here until everyone has completed part A
 
 	// lock count then increment and unlock when done
 	countLock.Lock()
-	count++
+	*count++
 
 	// last a routine releases
-	if count == 10 {
+	if *count == 10 {
 		countLock.Unlock()
 		<-barrier
 	} else {
@@ -56,9 +53,9 @@ func doStuff(goNum int, wg *sync.WaitGroup, countLock *sync.Mutex) bool {
 		<-barrier
 	}
 	countLock.Lock()
-	count--
+	*count--
 	//check if last B routine
-	if count == 0 {
+	if *count == 0 {
 		countLock.Unlock()
 		barrier <- struct{}{}
 	} else {
@@ -78,6 +75,8 @@ func main() {
 	totalRoutines := 10
 	var wg sync.WaitGroup
 	var countLock sync.Mutex
+	var barrier = make(chan struct{})
+	var count = 0
 
 	wg.Add(totalRoutines)
 	//we will need some of these
@@ -89,7 +88,7 @@ func main() {
 	sem.Acquire(ctx, 1)
 	for i := range totalRoutines { //create the go Routines here
 		// pass in address of the mutex
-		go doStuff(i, &wg, &countLock)
+		go doStuff(i, &wg, &countLock, &count, barrier)
 	}
 	sem.Release(1)
 	theLock.Unlock()
