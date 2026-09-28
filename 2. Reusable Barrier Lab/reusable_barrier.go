@@ -35,7 +35,7 @@ import (
 )
 
 // Place a barrier in this function --use Mutex's and Semaphores
-func doStuff(goNum int, arrived *int, max int, wg *sync.WaitGroup,
+func doStuff(goNum int, max int, wg *sync.WaitGroup,
 	sharedLock *atomic.Int64, outerDoor chan bool, innerDoor chan bool) bool {
 
 	time.Sleep(time.Second)
@@ -66,7 +66,6 @@ func doStuff(goNum int, arrived *int, max int, wg *sync.WaitGroup,
 
 func main() {
 	totalRoutines := 10
-	arrived := 0
 	var wg sync.WaitGroup
 	wg.Add(totalRoutines)
 	//we will need some of these
@@ -76,7 +75,7 @@ func main() {
 
 	// lock outer door first
 	for i := range totalRoutines { //create the go Routines here
-		go doStuff(i, &arrived, totalRoutines, &wg, &lock, outerDoor, innerDoor)
+		go doStuff(i, totalRoutines, &wg, &lock, outerDoor, innerDoor)
 	}
 	wg.Wait() //wait for everyone to finish before exiting
 } //end-main
