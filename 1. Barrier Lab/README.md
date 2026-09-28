@@ -27,12 +27,12 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
    git clone https://github.com/lambert-27/Concurrent-Dev.git
    ```
 
-2. **Enter the Lab 1 directory:**
+2. **Enter the 1. Barrier Lab directory:**
    ```bash
    cd "Concurrent-Dev/1. Barrier Lab"
    ```
 
-3. **Or run each file individually using**
+3. **Run each file individually using**
    ```bash
    go run file_name.go
    ```

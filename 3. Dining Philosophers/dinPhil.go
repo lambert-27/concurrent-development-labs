@@ -1,71 +1,88 @@
 // Dining Philosophers Template Code
 // Author: Joseph Kehoe
 // Created: 21/10/24
-//GPL Licence
-// MISSING:
-// 1. Readme
-// 2. Full licence info.
-// 3. Comments
-// 4. It can Deadlock!
+//Barrier.go Template Code
+//Copyright (C) 2024 Dr. Joseph Kehoe
 
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+// MISSING:
+
+//--------------------------------------------
+// Author: Mark Lambert (Joseph.Kehoe@setu.ie)
+// Created on 28/09/2026
+// Description:
+// An implementation of the Dining Philosophers Problem
+// Issues:
+// It can deadlock, comments
+//--------------------------------------------
 
 package main
 
 import (
 	"fmt"
+	"math/rand/v2"
 	"sync"
 	"time"
-	"math/rand/v2"
 )
 
-func think(index int){
+func think(index int) {
 	var X time.Duration
-	X=time.Duration(rand.IntN(5))
-	time.Sleep(X * time.Second)//wait random time amount
-	fmt.Println("Phil: ",index,"was thinking")
+	X = time.Duration(rand.IntN(5))
+	time.Sleep(X * time.Second) //wait random time amount
+	fmt.Println("Phil: ", index, "was thinking")
 }
 
-func eat(index int){
+func eat(index int) {
 	var X time.Duration
-	X=time.Duration(rand.IntN(5))
-	time.Sleep(X * time.Second)//wait random time amount
-	fmt.Println("Phil: ",index,"was eating")
+	X = time.Duration(rand.IntN(5))
+	time.Sleep(X * time.Second) //wait random time amount
+	fmt.Println("Phil: ", index, "was eating")
 }
 
-
-func getForks(index int, forks map[int]chan bool){
+func getForks(index int, forks map[int]chan bool) {
 	forks[index] <- true
-	forks[(index+1)%5] <-true
+	forks[(index+1)%5] <- true
 }
 
-func putForks(index int, forks map[int]chan bool){
+func putForks(index int, forks map[int]chan bool) {
 	<-forks[index]
 	<-forks[(index+1)%5]
 }
 
-func doPhilStuff(index int, wg *sync.WaitGroup, forks map[int] chan bool){
+func doPhilStuff(index int, wg *sync.WaitGroup, forks map[int]chan bool) {
 	for {
 		think(index)
-		getForks(index,forks)
+		getForks(index, forks)
 		eat(index)
-		putForks(index,forks)
+		putForks(index, forks)
 	}
 	wg.Done()
 }
 
-
 func main() {
 	var wg sync.WaitGroup
-	philCount :=5
+	philCount := 5
 	wg.Add(philCount)
 
-	forks:= make(map[int]chan bool)
-	for k := range philCount{
-		forks[k]=make(chan bool, 1)
-	}//set up forks
+	forks := make(map[int]chan bool)
+	for k := range philCount {
+		forks[k] = make(chan bool, 1)
+	} //set up forks
 	for N := range philCount {
 		go doPhilStuff(N, &wg, forks)
-	}//start philosophers
+	} //start philosophers
 	wg.Wait() //wait here until everyone (10 go routines) is done
 
-}//main
+} //main
