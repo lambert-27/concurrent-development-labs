@@ -36,21 +36,30 @@ import (
 )
 
 // Place a barrier in this function --use Mutex's and Semaphores
-func doStuff(goNum int, arrived *int, max int, wg *sync.WaitGroup, sharedLock *atomic.Int64, outerDoor chan bool) bool {
+func doStuff(goNum int, arrived *int, max int, wg *sync.WaitGroup,
+	sharedLock *atomic.Int64, outerDoor chan bool, innerDoor chan bool) bool {
+
 	time.Sleep(time.Second)
 	fmt.Println("Part A", goNum)
 	//we wait here until everyone has completed part A
 	// add one to atomic variable
 
 	if sharedLock.Add(1) == int64(max) { //last to arrive -signal others to go
+		outerDoor <- true // make sure outer is locked first
+		<-innerDoor       // once outer is shut, open inner
+	} else { //not all here yet we wait until signal
+		innerDoor <- true
+		<-innerDoor
+	} //end of if-else
+
+	if sharedLock.Add(-1) == 0 {
+		innerDoor <- true //close inner door first
+		<-outerDoor       //open outer door
+	} else {
 		outerDoor <- true
 		<-outerDoor
-	} else { //not all here yet we wait until signal
-		<-outerDoor
-		outerDoor <- true //once we get through send signal to next routine to continue
-	} //end of if-else
-	// add -1 (--) to atomic variable
-	sharedLock.Add(-1)
+	}
+
 	fmt.Println("PartB", goNum)
 	wg.Done()
 	return true
@@ -63,11 +72,12 @@ func main() {
 	wg.Add(totalRoutines)
 	//we will need some of these
 	var lock atomic.Int64
-	outerDoor := make(chan bool) //use unbuffered channel in place of semaphore
-	//innerDoor := make(chan bool)
+	outerDoor := make(chan bool, 1) //use unbuffered channel in place of semaphore
+	innerDoor := make(chan bool, 1)
 
+	// lock outer door first
 	for i := range totalRoutines { //create the go Routines here
-		go doStuff(i, &arrived, totalRoutines, &wg, &lock, outerDoor)
+		go doStuff(i, &arrived, totalRoutines, &wg, &lock, outerDoor, innerDoor)
 	}
 	wg.Wait() //wait for everyone to finish before exiting
 } //end-main
