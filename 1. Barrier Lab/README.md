@@ -1,5 +1,5 @@
 # Concurrent Development - Year 4
-## Lab 1
+## 1. Barrier Lab
 *By Mark Lambert - C00192497*
 
 ---

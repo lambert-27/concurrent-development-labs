@@ -1,5 +1,5 @@
 # Concurrent Development - Year 4
-## Lab 1
+## 2. Reusable Barrier Lab
 *By Mark Lambert - C00192497*
 
 ---
@@ -9,7 +9,7 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
 * **GoLang** installed on your system
 
 ## About
-* ```barrier.go``` implements a reusable barrier for 10 goroutines by using an **atomic** integer in place of a mutex to lock
+* ```reusable_barrier.go``` implements a reusable barrier for 10 goroutines by using an **atomic** integer in place of a mutex to lock
   the shared ```count``` variable when incrementing/decrementing, and an **unbuffered channel**
   for the signal, ensuring that all 10 *Part A* prints happen before any *Part B* prints,
   and all 10 *Part B* prints happen before goroutines exit.

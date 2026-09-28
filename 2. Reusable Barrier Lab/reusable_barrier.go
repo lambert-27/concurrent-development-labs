@@ -18,12 +18,11 @@
 // Author: Joseph Kehoe (Joseph.Kehoe@setu.ie)
 // Created on 30/9/2024
 // Modified by: Mark Lambert (c00192497@setu.ie)
+// Modified on 28/09/2026
 // Description:
 // A simple barrier implemented using mutex and unbuffered channel
 // Issues:
 // None I hope
-//1. Change mutex to atomic variable
-//2. Make it a reusable barrier
 //--------------------------------------------
 
 package main
@@ -44,7 +43,7 @@ func doStuff(goNum int, arrived *int, max int, wg *sync.WaitGroup,
 	//we wait here until everyone has completed part A
 	// add one to atomic variable
 
-	if sharedLock.Add(1) == int64(max) { //last to arrive -signal others to go
+	if sharedLock.Add(1) == int64(max) { //last to arrive of a's -signal others to go
 		outerDoor <- true // make sure outer is locked first
 		<-innerDoor       // once outer is shut, open inner
 	} else { //not all here yet we wait until signal
@@ -52,7 +51,7 @@ func doStuff(goNum int, arrived *int, max int, wg *sync.WaitGroup,
 		<-innerDoor
 	} //end of if-else
 
-	if sharedLock.Add(-1) == 0 {
+	if sharedLock.Add(-1) == 0 { // last of b's
 		innerDoor <- true //close inner door first
 		<-outerDoor       //open outer door
 	} else {
