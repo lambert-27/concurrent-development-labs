@@ -70,10 +70,9 @@ func main() {
 	wg.Add(totalRoutines)
 	//we will need some of these
 	var lock atomic.Int64
-	outerDoor := make(chan bool, 1) //use unbuffered channel in place of semaphore
+	outerDoor := make(chan bool, 1)
 	innerDoor := make(chan bool, 1)
 
-	// lock outer door first
 	for i := range totalRoutines { //create the go Routines here
 		go doStuff(i, totalRoutines, &wg, &lock, outerDoor, innerDoor)
 	}
