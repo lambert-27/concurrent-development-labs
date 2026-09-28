@@ -44,19 +44,19 @@ func doStuff(goNum int, max int, wg *sync.WaitGroup,
 	// add one to atomic variable
 
 	if sharedLock.Add(1) == int64(max) { //last to arrive of a's -signal others to go
-		outerDoor <- true // make sure outer is locked first
-		<-innerDoor       // once outer is shut, open inner
+		outerDoor <- true // make sure outer is open (then leave) FOR LAST ROUTINE
+		<-innerDoor       // send signal to remaining routines that they can now leave
 	} else { //not all here yet we wait until signal
-		innerDoor <- true
-		<-innerDoor
+		innerDoor <- true // open the inner door and go through
+		<-innerDoor       // close behind
 	} //end of if-else
 
 	if sharedLock.Add(-1) == 0 { // last of b's
-		innerDoor <- true //close inner door first
-		<-outerDoor       //open outer door
+		innerDoor <- true // close inner door first (LAST ROUTINE)!!!
+		<-outerDoor       // close behind
 	} else {
-		outerDoor <- true
-		<-outerDoor
+		outerDoor <- true // leave out through outer door
+		<-outerDoor       // close behind
 	}
 
 	fmt.Println("PartB", goNum)
@@ -73,7 +73,7 @@ func main() {
 	outerDoor := make(chan bool, 1)
 	innerDoor := make(chan bool, 1)
 
-	innerDoor <- true
+	innerDoor <- true // inner door is open for first routine
 
 	for i := range totalRoutines { //create the go Routines here
 		go doStuff(i, totalRoutines, &wg, &lock, outerDoor, innerDoor)
