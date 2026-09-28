@@ -32,7 +32,7 @@ import (
 
 // Global variables shared between functions --A BAD IDEA
 
-// Updated method signature so that there is no longer any global variables
+// Updated method singature so that there is no longer any global variables
 func WorkWithRendezvous(wg *sync.WaitGroup, Num int, aArrived chan struct{}, bArrived chan struct{}) bool {
 	var X time.Duration
 	X = time.Duration(rand.IntN(5))
@@ -42,7 +42,7 @@ func WorkWithRendezvous(wg *sync.WaitGroup, Num int, aArrived chan struct{}, bAr
 	//Rendezvous here
 
 	if Num == 0 {
-		// a sends signal
+		// a sends signal (wiat for b)
 		aArrived <- struct{}{}
 		// b waits
 		<-bArrived

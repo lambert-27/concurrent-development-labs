@@ -39,7 +39,7 @@ func doStuff(goNum int, wg *sync.WaitGroup, countLock *sync.Mutex, count *int, b
 	fmt.Println("Part A", goNum)
 	//we wait here until everyone has completed part A
 
-	// lock count then increment and unlock when done
+	// lock count then incerment and unlock when done reading in if
 	countLock.Lock()
 	*count++
 

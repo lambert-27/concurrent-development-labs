@@ -73,6 +73,8 @@ func main() {
 	outerDoor := make(chan bool, 1)
 	innerDoor := make(chan bool, 1)
 
+	innerDoor <- true
+
 	for i := range totalRoutines { //create the go Routines here
 		go doStuff(i, totalRoutines, &wg, &lock, outerDoor, innerDoor)
 	}
