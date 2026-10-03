@@ -28,11 +28,10 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
    cd "Concurrent-Dev/2. Reusable Barrier Lab"
    ```
 
-3. **Run each file individually using**
+3. **Run using**
    ```bash
-   go run file_name.go
+   go run reusable_barrier.go
    ```
-   where ```file_name.go``` is ```reusable_barrier.go```
 ---
 
 ## Author

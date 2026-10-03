@@ -9,7 +9,7 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
 * **GoLang** installed on your system
 
 ## About
-* ```dinPhil.go``` implements the *Dining Philosophers Problem*
+* ```dinPhil.go``` implements the *Dining Philosophers Problem* by using a multiplex ```footman``` that is initialised to 4. 
 
 ## How to Run
 1. **Clone the repository:**
@@ -22,11 +22,10 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
    cd "Concurrent-Dev/3. Dining Philosophers"
    ```
 
-3. **Run each file individually using**
+3. **Run using**
    ```bash
-   go run file_name.go
+   go run dinPhil.go
    ```
-   where ```file_name.go``` is ```dinPhil.go```
 ---
 
 ## Author

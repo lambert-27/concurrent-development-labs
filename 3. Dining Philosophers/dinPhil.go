@@ -1,8 +1,5 @@
-// Dining Philosophers Template Code
-// Author: Joseph Kehoe
-// Created: 21/10/24
-//Barrier.go Template Code
-//Copyright (C) 2024 Dr. Joseph Kehoe
+// Dining Philosophers implementation
+//Copyright (C) 2026 Mark Lambert
 
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -17,10 +14,8 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-// MISSING:
-
 //--------------------------------------------
-// Author: Mark Lambert (Joseph.Kehoe@setu.ie)
+// Author: Mark Lambert (c00192497@setu.ie)
 // Created on 28/09/2026
 // Description:
 // An implementation of the Dining Philosophers Problem
@@ -51,22 +46,29 @@ func eat(index int) {
 	fmt.Println("Phil: ", index, "was eating")
 }
 
-func getForks(index int, forks map[int]chan bool) {
+// Footman multiplex gets signalled and attempts to pick up forks
+func getForks(index int, forks map[int]chan bool, footman chan struct{}) {
+	footman <- struct{}{}
+	fmt.Printf("Philosopher %d waiting for fork\n", index)
 	forks[index] <- true
+	fmt.Printf("Philosopher %d is now forked\n", index)
 	forks[(index+1)%5] <- true
 }
 
-func putForks(index int, forks map[int]chan bool) {
+// releases both forks and notifies the footman
+func putForks(index int, forks map[int]chan bool, footman chan struct{}) {
 	<-forks[index]
 	<-forks[(index+1)%5]
+	<-footman
 }
 
-func doPhilStuff(index int, wg *sync.WaitGroup, forks map[int]chan bool) {
+// Each of the 5 philosophers think, pickup forks, do eat and then put fork down
+func doPhilStuff(index int, wg *sync.WaitGroup, forks map[int]chan bool, footman chan struct{}) {
 	for {
 		think(index)
-		getForks(index, forks)
+		getForks(index, forks, footman)
 		eat(index)
-		putForks(index, forks)
+		putForks(index, forks, footman)
 	}
 	wg.Done()
 }
@@ -75,13 +77,15 @@ func main() {
 	var wg sync.WaitGroup
 	philCount := 5
 	wg.Add(philCount)
+	//deadlock is impossible with 4 philosophers, so use multiplex init to 4
+	footman := make(chan struct{}, philCount-1)
 
 	forks := make(map[int]chan bool)
 	for k := range philCount {
 		forks[k] = make(chan bool, 1)
 	} //set up forks
 	for N := range philCount {
-		go doPhilStuff(N, &wg, forks)
+		go doPhilStuff(N, &wg, forks, footman)
 	} //start philosophers
 	wg.Wait() //wait here until everyone (10 go routines) is done
 

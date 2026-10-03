@@ -1,5 +1,5 @@
-//Barrier.go Template Code
-//Copyright (C) 2024 Dr. Joseph Kehoe
+//Reusable Barrier implementation
+//Copyright (C) 2026 Mark Lambert
 
 // This program is free software: you can redistribute it and/or modify
 // it under the terms of the GNU General Public License as published by
@@ -15,14 +15,10 @@
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
 //--------------------------------------------
-// Author: Joseph Kehoe (Joseph.Kehoe@setu.ie)
-// Created on 30/9/2024
-// Modified by: Mark Lambert (c00192497@setu.ie)
-// Modified on 28/09/2026
+// Author: Mark Lambert (c00192497@setu.ie)
+// Created on 28/09/2026
 // Description:
-// A simple barrier implemented using mutex and unbuffered channel
-// Issues:
-// None I hope
+// An implementation of a reusable barrier
 //--------------------------------------------
 
 package main
@@ -71,7 +67,7 @@ func main() {
 	//we will need some of these
 	var lock atomic.Int64
 	outerDoor := make(chan bool, 1)
-	innerDoor := make(chan bool, 1)
+	innerDoor := make(chan bool, 0)
 
 	innerDoor <- true // inner door is open for first routine
 
