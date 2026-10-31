@@ -1,5 +1,5 @@
 # Concurrent Development - Year 4
-## 2. Dining Philosophers Problem
+## 3. Dining Philosophers Problem
 *By Mark Lambert - C00192497*
 
 ---
