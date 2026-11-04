@@ -39,6 +39,7 @@ func doStuff(goNum int, max int, wg *sync.WaitGroup,
 	//we wait here until everyone has completed part A
 	// add one to atomic variable
 
+	// the atomic count records how many routines have reached the first gate
 	if sharedLock.Add(1) == int64(max) { //last to arrive of a's -signal others to go
 		outerDoor <- true // make sure outer is open (then leave) FOR LAST ROUTINE
 		<-innerDoor       // send signal to remaining routines that they can now leave
@@ -47,6 +48,7 @@ func doStuff(goNum int, max int, wg *sync.WaitGroup,
 		<-innerDoor       // close behind
 	} //end of if-else
 
+	// count down as routines pass the second gate so the final routine can reset the doors
 	if sharedLock.Add(-1) == 0 { // last of b's
 		innerDoor <- true // close inner door first (LAST ROUTINE)!!!
 		<-outerDoor       // close behind
@@ -71,6 +73,7 @@ func main() {
 
 	innerDoor <- true // inner door is open for first routine
 
+	// all routines share the same counter and gates to meet at the barrier
 	for i := range totalRoutines { //create the go Routines here
 		go doStuff(i, totalRoutines, &wg, &lock, outerDoor, innerDoor)
 	}

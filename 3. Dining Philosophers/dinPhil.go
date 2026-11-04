@@ -48,6 +48,7 @@ func eat(index int) {
 
 // Footman multiplex gets signalled and attempts to pick up forks
 func getForks(index int, forks map[int]chan bool, footman chan struct{}) {
+	// limit the number of philosophers competing for forks at the same time
 	footman <- struct{}{}
 	fmt.Printf("Philosopher %d waiting for fork\n", index)
 	forks[index] <- true
@@ -57,6 +58,7 @@ func getForks(index int, forks map[int]chan bool, footman chan struct{}) {
 
 // releases both forks and notifies the footman
 func putForks(index int, forks map[int]chan bool, footman chan struct{}) {
+	// take back both fork signals and free a place for another philosopher
 	<-forks[index]
 	<-forks[(index+1)%5]
 	<-footman
@@ -64,6 +66,7 @@ func putForks(index int, forks map[int]chan bool, footman chan struct{}) {
 
 // Each of the 5 philosophers think, pickup forks, do eat and then put fork down
 func doPhilStuff(index int, wg *sync.WaitGroup, forks map[int]chan bool, footman chan struct{}) {
+	// each philosopher repeats the think, acquire, eat and release cycle
 	for {
 		think(index)
 		getForks(index, forks, footman)
@@ -82,6 +85,7 @@ func main() {
 
 	forks := make(map[int]chan bool)
 	for k := range philCount {
+		// each buffered channel represents one fork that only one philosopher can hold
 		forks[k] = make(chan bool, 1)
 	} //set up forks
 	for N := range philCount {

@@ -41,6 +41,7 @@ func WorkWithRendezvous(wg *sync.WaitGroup, Num int, aArrived chan struct{}, bAr
 	fmt.Println("Part A", Num)
 	//Rendezvous here
 
+	// each routine sends its arrival signal and waits for the other routine's signal
 	if Num == 0 {
 		// a sends signal (wiat for b)
 		aArrived <- struct{}{}
@@ -64,10 +65,12 @@ func main() {
 	var bArrived = make(chan struct{}, 1)
 
 	wg.Add(threadCount)
+	// start both routines so each side of the rendezvous can meet
 	for N := range threadCount {
 		// pass in the two semaphores to the function
 		go WorkWithRendezvous(&wg, N, aArrived, bArrived)
 	}
 
-	wg.Wait() //wait here until everyone (10 go routines) is done
+	// wait until both routines have completed the rendezvous
+	wg.Wait()
 }

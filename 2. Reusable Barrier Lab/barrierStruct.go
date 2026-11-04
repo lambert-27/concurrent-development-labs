@@ -1,3 +1,25 @@
+//Barrier Struct
+//Copyright (C) 2026 Mark Lambert
+
+// This program is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// This program is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with this program.  If not, see <http://www.gnu.org/licenses/>.
+
+// --------------------------------------------
+// Author: Mark Lambert (c00192497@setu.ie)
+// Created on 28/09/2026
+// Description:
+// A struct for barrier and accompanying functions
+// --------------------------------------------
 package main
 
 import (
@@ -29,17 +51,20 @@ func createBarrier(N int) barrier {
 // Method belonging to barrier data type
 // Blocks until everyone reaches this point then lets everyone continue
 func (b *barrier) wait() {
+	// protect the arrival count while routines meet at barrier
 	b.theLock.Lock()
 	b.count++
 	if b.count == b.total {
 		b.theLock.Unlock()
 		fmt.Println("here")
+		// the final arrival waits until every other routine has sent its arrival signal
 		for _ = range b.total - 1 {
 			<-b.theChan
 		}
 	} else {
 		fmt.Println(b.count)
 		b.theLock.Unlock()
+		// tell the final arrival that this routine is waiting at the barrier
 		b.theChan <- true
 	}
 } //wait
@@ -50,6 +75,7 @@ func WorkWithRendezvous(wg *sync.WaitGroup, Num int, theBarrier *barrier) bool {
 	time.Sleep(X * time.Second) //wait random time amount
 	fmt.Println("Part A", Num)
 	//Rendezvous here
+	// each routine waits at the shared barrier before starting part B
 	theBarrier.wait()
 	fmt.Println("PartB", Num)
 	wg.Done()
@@ -62,6 +88,7 @@ func main() {
 	threadCount := 5
 
 	wg.Add(threadCount)
+	// start the full group that must arrive at the barrier
 	for N := range threadCount {
 		go WorkWithRendezvous(&wg, N, &barrier)
 	}

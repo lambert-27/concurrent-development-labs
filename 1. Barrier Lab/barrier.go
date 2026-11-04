@@ -39,10 +39,12 @@ func doStuff(goNum int, wg *sync.WaitGroup, countLock *sync.Mutex, count *int, b
 	fmt.Println("Part A", goNum)
 	//we wait here until everyone has completed part A
 
+	// count tracks how many routines have reached the first barrier
 	// lock count then incerment and unlock when done reading in if
 	countLock.Lock()
 	*count++
 
+	// each routine passes the channel token on so no routine can move to part B early
 	// last a routine releases
 	if *count == 10 {
 		countLock.Unlock()
@@ -52,11 +54,13 @@ func doStuff(goNum int, wg *sync.WaitGroup, countLock *sync.Mutex, count *int, b
 		barrier <- struct{}{}
 		<-barrier
 	}
+	// after the first barrier the routines count down as they finish the shared section
 	countLock.Lock()
 	*count--
 	//check if last B routine
 	if *count == 0 {
 		countLock.Unlock()
+		// the final routine sends the token that lets the remaining routines leave the second barrier
 		barrier <- struct{}{}
 	} else {
 		//ADDED ELSE block for the b's to send and release
@@ -78,6 +82,7 @@ func main() {
 	var barrier = make(chan struct{})
 	var count = 0
 
+	// wait until every routine has completed both parts
 	wg.Add(totalRoutines)
 	//we will need some of these
 	// Helped Amelia w/ understanding this concept and why context is here
