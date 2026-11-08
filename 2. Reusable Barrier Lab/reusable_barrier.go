@@ -69,7 +69,7 @@ func main() {
 	//we will need some of these
 	var lock atomic.Int64
 	outerDoor := make(chan bool, 1)
-	innerDoor := make(chan bool, 0)
+	innerDoor := make(chan bool, 1)
 
 	innerDoor <- true // inner door is open for first routine
 

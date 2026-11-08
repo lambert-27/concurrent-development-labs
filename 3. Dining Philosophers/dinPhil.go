@@ -20,7 +20,6 @@
 // Description:
 // An implementation of the Dining Philosophers Problem
 // Issues:
-// It can deadlock, comments
 //--------------------------------------------
 
 package main
