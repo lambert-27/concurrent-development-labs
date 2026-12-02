@@ -11,11 +11,12 @@
 ## Description
 Repository containing Labs for Fourth Year Concurrent Development module
 
-- **Setup-Lab** - Contains initial work done in-lab & additional work in **Go Concurrency Essentials** on blackboard
+- **0. Setup-Lab** - Contains initial work done in-lab & additional work in **Go Concurrency Essentials** on blackboard
 - **1. Barrier Lab** - Contains the **Simple Barrier** and **Rendezvous** implementations
 - **2. Reusable Barrier Lab** - Contains implementation for a **Reusable barrier** using an **atomic** var as a mutex
 - **3. Dining Philosophers** - Contains implementation for the **Dining Philosophers problem** using a **multiplex** footman initialised to 4 to prevent a deadlock
 - **4. Producer Consumer** - Implements the producer-consumer problem using a buffered channel with a capacity of 20 as the shared buffer
+- **5. Readers Writers** - Implements the readers writers problem using a shared integer value, a reader count and a turnstile barrier
 - **Conways Game of Life** - Implements Conway's **Game of Life** using a grid and double buffering
 
 ## Author
