@@ -39,13 +39,14 @@ type barrier struct {
 
 // creates a properly initialised barrier
 // N== number of threads (go Routines)
-func createBarrier(N int) barrier {
+func createBarrier(N int) *barrier {
 	theBarrier := barrier{
 		theChan: make(chan bool),
 		total:   N,
 		count:   0,
 	}
-	return theBarrier
+	// removed bug passing Mutex by value
+	return &theBarrier
 }
 
 // Method belonging to barrier data type
@@ -56,13 +57,11 @@ func (b *barrier) wait() {
 	b.count++
 	if b.count == b.total {
 		b.theLock.Unlock()
-		fmt.Println("here")
 		// the final arrival waits until every other routine has sent its arrival signal
 		for _ = range b.total - 1 {
 			<-b.theChan
 		}
 	} else {
-		fmt.Println(b.count)
 		b.theLock.Unlock()
 		// tell the final arrival that this routine is waiting at the barrier
 		b.theChan <- true
@@ -84,13 +83,13 @@ func WorkWithRendezvous(wg *sync.WaitGroup, Num int, theBarrier *barrier) bool {
 
 func main() {
 	var wg sync.WaitGroup
-	barrier := createBarrier(5)
+	theBarrier := createBarrier(5)
 	threadCount := 5
 
 	wg.Add(threadCount)
 	// start the full group that must arrive at the barrier
 	for N := range threadCount {
-		go WorkWithRendezvous(&wg, N, &barrier)
+		go WorkWithRendezvous(&wg, N, theBarrier)
 	}
 	wg.Wait() //wait here until everyone (5 go routines) is done
 }
