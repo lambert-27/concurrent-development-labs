@@ -1,3 +1,4 @@
+// Package main contains the Channels concurrency lab example
 package main
 
 import (
@@ -5,14 +6,13 @@ import (
 	"time"
 )
 
+// main demonstrates basic channel communication
 func main() {
 	basicChannels()
 	time.Sleep(2 * time.Second)
 }
 
-// Channel = pipe, input one end, output the other
-// For synchornisation/passing data back and forth
-// Use for sharing variables
+// basicChannels demonstrates sending and receiving values through a channel
 func basicChannels() {
 	//Makes a channel
 	c := make(chan int)

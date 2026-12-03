@@ -1,3 +1,4 @@
+// Package main contains the Semaphores concurrency lab example
 package main
 
 import (
@@ -20,22 +21,26 @@ type semaphore struct {
 	theCounter chan struct{}
 }
 
-// Init initializes the semaphore struct with a buffered channel
+// Init creates a semaphore with capacity max
 func Init(max int) *semaphore {
 	return &semaphore{
 		theCounter: make(chan struct{}, max),
 	}
 }
+
+// Acquire waits until it can acquire one semaphore permit
 func Acquire(sem *semaphore) {
 	// semaphore sends signal
 	sem.theCounter <- struct{}{}
 }
 
+// Release returns one permit to the semaphore
 func Release(sem *semaphore) {
 	// wait
 	<-sem.theCounter
 }
 
+// main runs tasks with a limited number of concurrent goroutines
 func main() {
 	maxGoroutines := 5
 	//semaphore := make(chan struct{}, maxGoroutines)

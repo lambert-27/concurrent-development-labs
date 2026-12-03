@@ -21,6 +21,7 @@
 // 18/09/2026
 // Students Assisted: Amelia Hamulewicz, Dorian Nowacki, Adam Noonan
 // -------------------------------------------
+// Package main contains the rendezvous concurrency lab solution
 package main
 
 import (
@@ -32,7 +33,7 @@ import (
 
 // Global variables shared between functions --A BAD IDEA
 
-// Updated method singature so that there is no longer any global variables
+// WorkWithRendezvous runs both routines until they meet at the rendezvous
 func WorkWithRendezvous(wg *sync.WaitGroup, Num int, aArrived chan struct{}, bArrived chan struct{}) bool {
 	var X time.Duration
 	X = time.Duration(rand.IntN(5))
@@ -57,6 +58,7 @@ func WorkWithRendezvous(wg *sync.WaitGroup, Num int, aArrived chan struct{}, bAr
 	return true
 }
 
+// main runs the rendezvous concurrency example
 func main() {
 	var wg sync.WaitGroup
 	threadCount := 2

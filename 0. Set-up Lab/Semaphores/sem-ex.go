@@ -1,3 +1,4 @@
+// Package main contains the Semaphores concurrency lab example
 package main
 
 import (
@@ -17,11 +18,7 @@ import (
 // 21/09/2026
 // -------------------------------------------
 
-// Example_workerPool demonstrates how to use a semaphore to limit the number of
-// goroutines working on parallel tasks.
-//
-// This use of a semaphore mimics a typical “worker pool” pattern, but without
-// the need to explicitly shut down idle workers when the work is done.
+// main demonstrates using a semaphore to limit parallel work
 func main() {
 	ctx := context.TODO()
 
@@ -60,6 +57,7 @@ func main() {
 
 // collatzSteps computes the number of steps to reach 1 under the Collatz
 // conjecture. (See https://en.wikipedia.org/wiki/Collatz_conjecture.)
+// collatzSteps counts the steps needed to reach 1 under the Collatz conjecture
 func collatzSteps(n int) (steps int) {
 	if n <= 0 {
 		panic("nonpositive input")

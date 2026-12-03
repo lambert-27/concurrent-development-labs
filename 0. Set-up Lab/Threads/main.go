@@ -1,3 +1,4 @@
+// Package main contains the Threads concurrency lab example
 package main
 
 import (
@@ -5,8 +6,7 @@ import (
 	"time"
 )
 
-// TIP To run your code, right-click the code and select <b>Run</b>.</p> <p>Alternatively, click
-// the <icon src="AllIcons.Actions.Execute"/> icon in the gutter and select the <b>Run</b> menu item from here.</p>
+// main demonstrates goroutines and basic thread operations
 func main() {
 	//TIP Press <shortcut actionId="ShowIntentionActions"/> when your caret is at the underlined text
 	// to see how GoLand suggests fixing the warning.</p><p>Alternatively, if available, click the lightbulb to view possible fixes.</p>
@@ -29,6 +29,7 @@ func main() {
 
 }
 
+// threads starts the requested number of goroutines
 func threads(num int) {
 	for i := 0; i < num; i++ {
 		// Anonymous function - has no name
@@ -42,11 +43,12 @@ func threads(num int) {
 	}
 }
 
+// printy prints the goroutine number
 func printy(num int) {
 	fmt.Printf("this is thread: %d \n", num)
 }
 
-// Race condition not guaranteed
+// race starts goroutines that print values captured from the loop
 func race() {
 	i := 0
 	//Map/array of strings
@@ -61,7 +63,7 @@ func race() {
 	}
 }
 
-// w/ race condition guarunteed
+// raceC starts goroutines that share the loop variable
 func raceC() {
 	i := 0
 	//Map/array of strings

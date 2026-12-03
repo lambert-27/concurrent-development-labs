@@ -21,6 +21,7 @@
 // An implementation of a reusable barrier
 //--------------------------------------------
 
+// Package main contains the Reusable Barrier concurrency lab solution
 package main
 
 import (
@@ -30,7 +31,7 @@ import (
 	"time"
 )
 
-// Place a barrier in this function --use Mutex's and Semaphores
+// doStuff runs Part A, waits for all 10 goroutines at the barrier, then runs Part B, then loops for rounds amount
 func doStuff(goNum int, max int, rounds int, wg *sync.WaitGroup,
 	sharedLock *atomic.Int64, outerDoor chan bool, innerDoor chan bool) bool {
 
@@ -64,6 +65,7 @@ func doStuff(goNum int, max int, rounds int, wg *sync.WaitGroup,
 	return true
 } //end-doStuff
 
+// main runs the reusable_barrier concurrency example
 func main() {
 	totalRoutines := 10
 	// rounds are 2 to make sure barrier IS reusaable

@@ -22,6 +22,7 @@
 // Students Assisted: Amelia Hamulewicz, Dorian Nowacki, Adam Noonan
 //--------------------------------------------
 
+// Package main contains the Barrier concurrency lab solution
 package main
 
 import (
@@ -30,7 +31,7 @@ import (
 	"time"
 )
 
-// Place a barrier in this function --use Mutex's and Semaphores
+// doStuff runs Part A, waits for all 10 goroutines at the barrier, then runs Part B
 func doStuff(goNum int, wg *sync.WaitGroup, countLock *sync.Mutex, count *int, barrier chan struct{}) bool {
 	time.Sleep(time.Second)
 	fmt.Println("Part A", goNum)
@@ -72,6 +73,7 @@ func doStuff(goNum int, wg *sync.WaitGroup, countLock *sync.Mutex, count *int, b
 	return true
 }
 
+// main runs the barrier concurrency example
 func main() {
 	totalRoutines := 10
 	var wg sync.WaitGroup

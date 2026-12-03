@@ -1,3 +1,4 @@
+// Package main contains the Atomic concurrency lab example.
 package main
 
 import (
@@ -17,7 +18,7 @@ import (
 // Global variables shared between functions --A BAD IDEA
 var wg sync.WaitGroup
 
-// pointer to anatomic int (64bit)
+// addsAtomic adds one to the shared atomic total n times
 func addsAtomic(n int, total *atomic.Int64) bool {
 	// loop n times, adding 1 to the count n times
 	for i := 0; i < n; i++ {
@@ -27,6 +28,7 @@ func addsAtomic(n int, total *atomic.Int64) bool {
 	return true
 }
 
+// main starts goroutines that increment and print the atomic total
 func main() {
 
 	var total atomic.Int64

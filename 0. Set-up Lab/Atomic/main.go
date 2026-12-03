@@ -1,3 +1,4 @@
+// Package main contains the Atomic concurrency lab example
 package main
 
 import (
@@ -6,6 +7,7 @@ import (
 	"sync/atomic"
 )
 
+// main compares a mutex-protected total with an atomic total
 func main() {
 	//Try with a mutex instead of atomic for speed comparison
 	//Atomic is faster

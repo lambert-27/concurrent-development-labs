@@ -21,6 +21,8 @@
 
 //implements the Producer Consumer Problem using a buffered channel
 //as the shared buffer of capacity 20
+
+// Package main contains the Producer Consumer concurrency lab solution
 package main
 
 import (
@@ -34,15 +36,17 @@ const (
 	itemsPerProducer = 10
 )
 
+// Event holds the data passed from producers to consumers
 type Event struct {
 	ID int
 }
 
+// consume prints the event ID
 func (e Event) consume() {
 	fmt.Printf("consumed event %d\n", e.ID)
 }
 
-// Creates events and adds them to buffer
+// producer creates events and adds them to the shared buffer
 func producer(id int, events chan<- Event, done *sync.WaitGroup) {
 	defer done.Done()
 	// producers add events until all buffer slots are full then wait for a consumer to free a slot
@@ -52,7 +56,7 @@ func producer(id int, events chan<- Event, done *sync.WaitGroup) {
 	}
 }
 
-// Takes events from buffer and consumes them
+// consumer reads events from the shared buffer and consumes them
 func consumer(events <-chan Event, done *sync.WaitGroup) {
 	defer done.Done()
 	// consumers share the channel and stop when it is closed after production ends
@@ -62,6 +66,7 @@ func consumer(events <-chan Event, done *sync.WaitGroup) {
 	}
 }
 
+// main runs the prodcon concurrency example
 func main() {
 	// buffered channel lets producers get ahead while there is room
 	events := make(chan Event, bufferSize)

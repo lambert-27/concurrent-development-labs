@@ -1,3 +1,4 @@
+// Package main contains the Mutex concurrency lab example
 package main
 
 import (
@@ -10,8 +11,7 @@ import (
 //Create lock, and lock it (m)
 //If defer function runs first, it will stop because it tries to lock an already locked mutex
 
-// TIP <p>To run your code, right-click the code and select <b>Run</b>.</p> <p>Alternatively, click
-// the <icon src="AllIcons.Actions.Execute"/> icon in the gutter and select
+// main demonstrates mutex locking and channel synchronization
 func main() {
 	var m sync.Mutex
 	var a int //what is value of a

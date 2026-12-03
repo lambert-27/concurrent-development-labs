@@ -1,3 +1,4 @@
+// Package main contains the 0. Set-up Lab/Signaling/signalling.go concurrency lab example
 package main
 
 import (
@@ -16,6 +17,7 @@ import (
 // 21/09/2026
 // -------------------------------------------
 
+// main demonstrates signaling between two goroutines
 func main() {
 	var wg sync.WaitGroup
 	barrier := make(chan bool)

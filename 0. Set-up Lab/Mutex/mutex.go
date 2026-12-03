@@ -1,3 +1,4 @@
+// Package main contains the Mutex/mutex.go concurrency lab example
 package main
 
 import (
@@ -17,6 +18,7 @@ import (
 var wg sync.WaitGroup
 var total int64
 
+// adds increments the shared total while holding the mutex
 func adds(n int, theLock *sync.Mutex) bool {
 	// loop n times, incrementing the total each time
 	for i := 0; i < n; i++ {
@@ -30,6 +32,7 @@ func adds(n int, theLock *sync.Mutex) bool {
 	return true
 }
 
+// main starts goroutines that increment and print the shared total
 func main() {
 
 	//theLock will be passed by reference between go routines

@@ -22,6 +22,7 @@
 //implements the Readers Writers problem using a shared
 //integer value, a reader count and a turnstile barrier
 
+// Package main contains the Readers Writers concurrency lab solution
 package main
 
 import (
@@ -44,6 +45,7 @@ var mutex sync.Mutex
 // only one writer can access the shared value at a time
 var readWriteMutex sync.Mutex
 
+// reader reads the shared value while allowing other readers to run
 func reader(index int, wg *sync.WaitGroup) {
 	for {
 		// pass through the turnstile; this lets a waiting writer
@@ -75,6 +77,7 @@ func reader(index int, wg *sync.WaitGroup) {
 	}
 }
 
+// writer updates the shared value while preventing readers from accessing it
 func writer(index int, wg *sync.WaitGroup) {
 	for {
 		// enter the turnstile, blocking new readers
@@ -92,6 +95,7 @@ func writer(index int, wg *sync.WaitGroup) {
 	}
 }
 
+// main runs the readerswriters concurrency example
 func main() {
 	numReaders := 10
 	numWriters := 10

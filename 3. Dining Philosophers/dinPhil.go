@@ -22,6 +22,7 @@
 // Issues:
 //--------------------------------------------
 
+// Package main contains the Dining Philosophers concurrency lab solution
 package main
 
 import (
@@ -31,6 +32,7 @@ import (
 	"time"
 )
 
+// think pauses for a random time and reports that the philosopher is thinking
 func think(index int) {
 	var X time.Duration
 	X = time.Duration(rand.IntN(5))
@@ -38,6 +40,7 @@ func think(index int) {
 	fmt.Println("Phil: ", index, "was thinking")
 }
 
+// eat pauses for a random time and reports that the philosopher is eating
 func eat(index int) {
 	var X time.Duration
 	X = time.Duration(rand.IntN(5))
@@ -45,7 +48,7 @@ func eat(index int) {
 	fmt.Println("Phil: ", index, "was eating")
 }
 
-// Footman multiplex gets signalled and attempts to pick up forks
+// getForks acquires both forks while limiting how many philosophers compete
 func getForks(index int, forks map[int]chan bool, footman chan struct{}) {
 	// limit the number of philosophers competing for forks at the same time
 	footman <- struct{}{}
@@ -55,7 +58,7 @@ func getForks(index int, forks map[int]chan bool, footman chan struct{}) {
 	forks[(index+1)%5] <- true
 }
 
-// releases both forks and notifies the footman
+// putForks releases both forks and notifies the footman
 func putForks(index int, forks map[int]chan bool, footman chan struct{}) {
 	// take back both fork signals and free a place for another philosopher
 	<-forks[index]
@@ -63,7 +66,7 @@ func putForks(index int, forks map[int]chan bool, footman chan struct{}) {
 	<-footman
 }
 
-// Each of the 5 philosophers think, pickup forks, do eat and then put fork down
+// doPhilStuff repeats the think, acquire forks, eat, and release cycle
 func doPhilStuff(index int, wg *sync.WaitGroup, forks map[int]chan bool, footman chan struct{}) {
 	// wg.Done beneath the for was unreaachable code because the for runs forever
 	// adding defer wg.Done to the top lets the program run forever with no
@@ -78,6 +81,7 @@ func doPhilStuff(index int, wg *sync.WaitGroup, forks map[int]chan bool, footman
 	}
 }
 
+// main runs the dinPhil concurrency example
 func main() {
 	var wg sync.WaitGroup
 	philCount := 5

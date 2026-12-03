@@ -20,6 +20,8 @@
 // Description:
 // A struct for barrier and accompanying functions
 // --------------------------------------------
+
+// Package main contains the barrierStruct concurrency lab solution
 package main
 
 import (
@@ -37,8 +39,7 @@ type barrier struct {
 	count   int
 }
 
-// creates a properly initialised barrier
-// N== number of threads (go Routines)
+// createBarrier creates a barrier for the given number of goroutines
 func createBarrier(N int) *barrier {
 	theBarrier := barrier{
 		theChan: make(chan bool),
@@ -49,8 +50,7 @@ func createBarrier(N int) *barrier {
 	return &theBarrier
 }
 
-// Method belonging to barrier data type
-// Blocks until everyone reaches this point then lets everyone continue
+// wait blocks until all goroutines have reached the barrier
 func (b *barrier) wait() {
 	// protect the arrival count while routines meet at barrier
 	b.theLock.Lock()
@@ -68,6 +68,7 @@ func (b *barrier) wait() {
 	}
 } //wait
 
+// WorkWithRendezvous demonstrates concurrent work coordinated by a rendezvous
 func WorkWithRendezvous(wg *sync.WaitGroup, Num int, theBarrier *barrier) bool {
 	var X time.Duration
 	X = time.Duration(rand.IntN(5))
@@ -81,6 +82,7 @@ func WorkWithRendezvous(wg *sync.WaitGroup, Num int, theBarrier *barrier) bool {
 	return true
 }
 
+// main runs the barrierStruct concurrency example
 func main() {
 	var wg sync.WaitGroup
 	theBarrier := createBarrier(5)
