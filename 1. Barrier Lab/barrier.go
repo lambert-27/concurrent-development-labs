@@ -25,12 +25,9 @@
 package main
 
 import (
-	"context"
 	"fmt"
 	"sync"
 	"time"
-
-	"golang.org/x/sync/semaphore"
 )
 
 // Place a barrier in this function --use Mutex's and Semaphores
@@ -85,18 +82,10 @@ func main() {
 	// wait until every routine has completed both parts
 	wg.Add(totalRoutines)
 	//we will need some of these
-	// Helped Amelia w/ understanding this concept and why context is here
-	ctx := context.TODO()
-	var theLock sync.Mutex
-	sem := semaphore.NewWeighted(int64(totalRoutines))
-	theLock.Lock()
-	sem.Acquire(ctx, 1)
 	for i := range totalRoutines { //create the go Routines here
 		// pass in address of the mutex
 		go doStuff(i, &wg, &countLock, &count, barrier)
 	}
-	sem.Release(1)
-	theLock.Unlock()
 
 	wg.Wait() //wait for everyone to finish before exiting
 }
