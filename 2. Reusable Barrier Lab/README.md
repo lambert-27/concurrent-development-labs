@@ -1,4 +1,4 @@
-# Concurrent Development - Year 4
+﻿# Concurrent Development - Year 4
 ## 2. Reusable Barrier Lab
 *By Mark Lambert - C00192497*
 
@@ -20,7 +20,7 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
 ## How to Run
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/lambert-27/Concurrent-Dev.git
+   git clone https://github.com/lambert-27/concurrent-development-labs.git
    ```
 
 2. **Enter the 2. Reusable Barrier Lab directory:**
@@ -38,3 +38,7 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
 **Mark Lambert - C00192497**
 * **Email:** [marklambert123@gmail.com](mailto:marklambert123@gmail.com)
 * **College Email:** [c00192497@setu.ie](mailto:c00192497@setu.ie)
+
+
+## GitHub Repository
+[https://github.com/lambert-27/concurrent-development-labs/2. Reusable Barrier Lab](https://github.com/lambert-27/concurrent-development-labs/tree/main/2.%20Reusable%20Barrier%20Lab)

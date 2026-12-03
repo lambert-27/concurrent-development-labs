@@ -1,4 +1,4 @@
-# Concurrent Development - Year 4
+﻿# Concurrent Development - Year 4
 ## 4. Producer Consumer Problem
 *By Mark Lambert - C00192497*
 
@@ -15,7 +15,7 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
 ## How to Run
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/lambert-27/Concurrent-Dev.git
+   git clone https://github.com/lambert-27/concurrent-development-labs.git
    ```
 
 2. **Enter the 4. Producer Consumer directory:**
@@ -33,3 +33,7 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
 **Mark Lambert - C00192497**
 * **Email:** [marklambert123@gmail.com](mailto:marklambert123@gmail.com)
 * **College Email:** [c00192497@setu.ie](mailto:c00192497@setu.ie)
+
+
+## GitHub Repository
+[https://github.com/lambert-27/concurrent-development-labs/4. Producer Consumer](https://github.com/lambert-27/concurrent-development-labs/tree/main/4.%20Producer%20Consumer)
