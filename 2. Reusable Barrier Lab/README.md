@@ -14,9 +14,6 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
   for the signal, ensuring that all 10 *Part A* prints happen before any *Part B* prints,
   and all 10 *Part B* prints happen before goroutines exit.
 
-## Dependencies
-* This project uses ```golang.org/x/sync``` in ```reusable_barrier.go```
-
 ## How to Run
 1. **Clone the repository:**
    ```bash
@@ -25,7 +22,7 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
 
 2. **Enter the 2. Reusable Barrier Lab directory:**
    ```bash
-   cd "Concurrent-Dev/2. Reusable Barrier Lab"
+   cd "concurrent-development-labs/2. Reusable Barrier Lab"
    ```
 
 3. **Run using**

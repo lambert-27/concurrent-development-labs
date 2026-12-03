@@ -18,9 +18,6 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
   channels (one goroutine sends on ```aArrived``` and waits on ```bArrived```, the other does
   the reverse), ensuring both *Part A* prints happen before either *Part B* print.
 
-## Dependencies
-* This project uses ```golang.org/x/sync``` in ```barrier.go```
-
 ## How to Run
 1. **Clone the repository:**
    ```bash
@@ -29,7 +26,7 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
 
 2. **Enter the 1. Barrier Lab directory:**
    ```bash
-   cd "Concurrent-Dev/1. Barrier Lab"
+   cd "concurrent-development-labs/1. Barrier Lab"
    ```
 
 3. **Run each file individually using**

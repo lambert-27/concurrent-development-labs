@@ -20,7 +20,7 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
 
 2. **Enter the 4. Producer Consumer directory:**
    ```bash
-   cd "Concurrent-Dev/4. Producer Consumer"
+   cd "concurrent-development-labs/4. Producer Consumer"
    ```
 
 3. **Run using**

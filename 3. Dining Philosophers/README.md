@@ -19,7 +19,7 @@ Licenced under the GNU General Public Licence V3.0 (GPLv3). See ```LICENCE``` in
 
 2. **Enter the 3. Dining Philosophers directory:**
    ```bash
-   cd "Concurrent-Dev/3. Dining Philosophers"
+   cd "concurrent-development-labs/3. Dining Philosophers"
    ```
 
 3. **Run using**
