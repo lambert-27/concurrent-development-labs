@@ -31,39 +31,43 @@ import (
 )
 
 // Place a barrier in this function --use Mutex's and Semaphores
-func doStuff(goNum int, max int, wg *sync.WaitGroup,
+func doStuff(goNum int, max int, rounds int, wg *sync.WaitGroup,
 	sharedLock *atomic.Int64, outerDoor chan bool, innerDoor chan bool) bool {
 
-	time.Sleep(time.Second)
-	fmt.Println("Part A", goNum)
-	//we wait here until everyone has completed part A
-	// add one to atomic variable
+	// loop for no. of rounds to make sure it is reusable
+	for round := 1; round <= rounds; round++ {
+		// sleep to prevent part 2 a's printing while part 1 b's print
+		time.Sleep(time.Second)
+		fmt.Println("Part A", goNum, "barrier round: ", round)
+		//we wait here until everyone has completed part A
+		// add one to atomic variable
+		// the atomic count records how many routines have reached the first gate
+		if sharedLock.Add(1) == int64(max) { //last to arrive of a's -signal others to go
+			outerDoor <- true // make sure outer is open (then leave) FOR LAST ROUTINE
+			<-innerDoor       // send signal to remaining routines that they can now leave
+		} else { //not all here yet we wait until signal
+			innerDoor <- true // open the inner door and go through
+			<-innerDoor       // close behind
+		} //end of if-else
 
-	// the atomic count records how many routines have reached the first gate
-	if sharedLock.Add(1) == int64(max) { //last to arrive of a's -signal others to go
-		outerDoor <- true // make sure outer is open (then leave) FOR LAST ROUTINE
-		<-innerDoor       // send signal to remaining routines that they can now leave
-	} else { //not all here yet we wait until signal
-		innerDoor <- true // open the inner door and go through
-		<-innerDoor       // close behind
-	} //end of if-else
-
-	// count down as routines pass the second gate so the final routine can reset the doors
-	if sharedLock.Add(-1) == 0 { // last of b's
-		innerDoor <- true // close inner door first (LAST ROUTINE)!!!
-		<-outerDoor       // close behind
-	} else {
-		outerDoor <- true // leave out through outer door
-		<-outerDoor       // close behind
+		// count down as routines pass the second gate so the final routine can reset the doors
+		if sharedLock.Add(-1) == 0 { // last of b's
+			innerDoor <- true // close inner door first (LAST ROUTINE)!!!
+			<-outerDoor       // close behind
+		} else {
+			outerDoor <- true // leave out through outer door
+			<-outerDoor       // close behind
+		}
+		fmt.Println("PartB", goNum, "barrier round: ", round)
 	}
-
-	fmt.Println("PartB", goNum)
 	wg.Done()
 	return true
 } //end-doStuff
 
 func main() {
 	totalRoutines := 10
+	// rounds are 2 to make sure barrier IS reusaable
+	rounds := 2
 	var wg sync.WaitGroup
 	wg.Add(totalRoutines)
 	//we will need some of these
@@ -75,7 +79,7 @@ func main() {
 
 	// all routines share the same counter and gates to meet at the barrier
 	for i := range totalRoutines { //create the go Routines here
-		go doStuff(i, totalRoutines, &wg, &lock, outerDoor, innerDoor)
+		go doStuff(i, totalRoutines, rounds, &wg, &lock, outerDoor, innerDoor)
 	}
 	wg.Wait() //wait for everyone to finish before exiting
 } //end-main
