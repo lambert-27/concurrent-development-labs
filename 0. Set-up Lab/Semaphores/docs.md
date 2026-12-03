@@ -8,13 +8,10 @@ import "."
 
 Package main contains the Semaphores concurrency lab example
 
-Package main contains the Semaphores concurrency lab example
-
 ## Index
 
 - [func Acquire\(sem \*semaphore\)](<#Acquire>)
 - [func Release\(sem \*semaphore\)](<#Release>)
-- [func collatzSteps\(n int\) \(steps int\)](<#collatzSteps>)
 - [func main\(\)](<#main>)
 - [type semaphore](<#semaphore>)
   - [func Init\(max int\) \*semaphore](<#Init>)
@@ -38,23 +35,14 @@ func Release(sem *semaphore)
 
 Release returns one permit to the semaphore
 
-<a name="collatzSteps"></a>
-## func [collatzSteps](<https://github.com/lambert-27/concurrent-development-labs/blob/main/0. Set-up Lab/Semaphores/sem-ex.go#L61>)
-
-```go
-func collatzSteps(n int) (steps int)
-```
-
-collatzSteps computes the number of steps to reach 1 under the Collatz conjecture. \(See https://en.wikipedia.org/wiki/Collatz_conjecture.\) collatzSteps counts the steps needed to reach 1 under the Collatz conjecture
-
 <a name="main"></a>
-## func [main](<https://github.com/lambert-27/concurrent-development-labs/blob/main/0. Set-up Lab/Semaphores/sem-ex.go#L22>)
+## func [main](<https://github.com/lambert-27/concurrent-development-labs/blob/main/0. Set-up Lab/Semaphores/semaphore.go#L44>)
 
 ```go
 func main()
 ```
 
-main demonstrates using a semaphore to limit parallel work
+main runs tasks with a limited number of concurrent goroutines
 
 <a name="semaphore"></a>
 ## type [semaphore](<https://github.com/lambert-27/concurrent-development-labs/blob/main/0. Set-up Lab/Semaphores/semaphore.go#L20-L22>)
