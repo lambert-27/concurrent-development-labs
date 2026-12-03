@@ -65,6 +65,10 @@ func putForks(index int, forks map[int]chan bool, footman chan struct{}) {
 
 // Each of the 5 philosophers think, pickup forks, do eat and then put fork down
 func doPhilStuff(index int, wg *sync.WaitGroup, forks map[int]chan bool, footman chan struct{}) {
+	// wg.Done beneath the for was unreaachable code because the for runs forever
+	// adding defer wg.Done to the top lets the program run forever with no
+	// unreachable code
+	defer wg.Done()
 	// each philosopher repeats the think, acquire, eat and release cycle
 	for {
 		think(index)
@@ -72,7 +76,6 @@ func doPhilStuff(index int, wg *sync.WaitGroup, forks map[int]chan bool, footman
 		eat(index)
 		putForks(index, forks, footman)
 	}
-	wg.Done()
 }
 
 func main() {
